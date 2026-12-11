@@ -11,6 +11,7 @@ find_package(GTest REQUIRED)
 
 add_library(SecretScanner
     src/SecretScanner.cpp
+    src/EntropyAnalyzer.cpp
 )
 
 target_include_directories(SecretScanner PUBLIC
@@ -21,7 +22,9 @@ add_executable(OrbitHub
     src/main.cpp
 )
 
-target_link_libraries(OrbitHub PRIVATE SecretScanner)
+target_link_libraries(OrbitHub PRIVATE
+    SecretScanner
+)
 
 add_executable(SecretScannerTests
     tests/SecretScannerTest.cpp
@@ -32,5 +35,16 @@ target_link_libraries(SecretScannerTests PRIVATE
     GTest::gtest_main
 )
 
+add_executable(EntropyAnalyzerTests
+    tests/EntropyAnalyzerTest.cpp
+)
+
+target_link_libraries(EntropyAnalyzerTests PRIVATE
+    SecretScanner
+    GTest::gtest_main
+)
+
 include(GoogleTest)
+
 gtest_discover_tests(SecretScannerTests)
+gtest_discover_tests(EntropyAnalyzerTests)
